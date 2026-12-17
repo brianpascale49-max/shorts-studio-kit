@@ -1,0 +1,155 @@
+{
+  "breakdown": {
+    "audience": "Solo designers who collect client approvals across Slack and email.",
+    "promise": "Show how one approval note becomes a dated task in the Today view.",
+    "source_basis": "brief",
+    "opening": "Two inboxes. Where's that approval?",
+    "retention_risk": "A logo or account setup screen delays the proof. Open on competing approval messages and cut straight to the paste.",
+    "duration_s": 45,
+    "beats": [
+      {
+        "id": 1,
+        "start_s": 0,
+        "end_s": 3,
+        "purpose": "Name the problem",
+        "evidence": "The brief places approval notes in Slack and email."
+      },
+      {
+        "id": 2,
+        "start_s": 3,
+        "end_s": 11,
+        "purpose": "Show the source note",
+        "evidence": "The running example uses the fictional client North Room."
+      },
+      {
+        "id": 3,
+        "start_s": 11,
+        "end_s": 22,
+        "purpose": "Demonstrate manual capture",
+        "evidence": "The brief calls for paste, project tagging and a due date."
+      },
+      {
+        "id": 4,
+        "start_s": 22,
+        "end_s": 35,
+        "purpose": "Prove where the task lands",
+        "evidence": "The brief requires seeing the task under Today."
+      },
+      {
+        "id": 5,
+        "start_s": 35,
+        "end_s": 45,
+        "purpose": "Invite a next action",
+        "evidence": "The provided call to action is Try the sample workspace."
+      }
+    ]
+  },
+  "script": {
+    "title": "The approval you can find tomorrow",
+    "duration_s": 45,
+    "scenes": [
+      {
+        "id": 1,
+        "start_s": 0,
+        "end_s": 3,
+        "narration": "Two inboxes. Where's that approval?",
+        "on_screen": "Which inbox?",
+        "action": "Cut between two staged approval notifications."
+      },
+      {
+        "id": 2,
+        "start_s": 3,
+        "end_s": 11,
+        "narration": "Here it is. North Room approved the homepage. I need that note where I can act on it.",
+        "on_screen": "Homepage approved",
+        "action": "Highlight the same staged message and copy its text."
+      },
+      {
+        "id": 3,
+        "start_s": 11,
+        "end_s": 22,
+        "narration": "I paste the note into Loopline, tag it North Room, and set the due date to today.",
+        "on_screen": "Paste / tag / date",
+        "action": "Paste the note, select North Room and set the due date in the demo workspace."
+      },
+      {
+        "id": 4,
+        "start_s": 22,
+        "end_s": 35,
+        "narration": "Now it's in Today. I can see what got approved and what I need to do next.",
+        "on_screen": "Today | North Room",
+        "action": "Open Today and hold on the homepage approval card long enough to read it."
+      },
+      {
+        "id": 5,
+        "start_s": 35,
+        "end_s": 45,
+        "narration": "Want to see where your next approval would land? Try the sample workspace.",
+        "on_screen": "Try the sample workspace",
+        "action": "Hold the Today view behind the closing line."
+      }
+    ]
+  },
+  "storyboard": {
+    "aspect_ratio": "9:16",
+    "continuity": "Use the North Room dummy project and the same homepage approval note throughout. Match Maya's rust knit cuffs and slate-and-amber UI.",
+    "shots": [
+      {
+        "id": 1,
+        "start_s": 0,
+        "end_s": 3,
+        "framing": "Overhead insert with a hard cut.",
+        "prompt": "Two fictional notification cards sit side by side on a slate desk. A hand with a rust cuff reaches for one, then hesitates.",
+        "avoid": "Real account names, visible email addresses and an opening logo card."
+      },
+      {
+        "id": 2,
+        "start_s": 3,
+        "end_s": 11,
+        "framing": "Tight screen capture on the message body.",
+        "prompt": "Crop to a single staged message reading Homepage approved. Hold the selection before the copy gesture.",
+        "avoid": "Other clients' messages and a cursor that covers the approval line."
+      },
+      {
+        "id": 3,
+        "start_s": 11,
+        "end_s": 22,
+        "framing": "Locked screen crop with three deliberate cursor moves.",
+        "prompt": "Record the demo task form. Show the note already selected for paste, the North Room tag and the Today date choice in sequence.",
+        "avoid": "Fabricated UI, automated sync animations and text beneath platform controls."
+      },
+      {
+        "id": 4,
+        "start_s": 22,
+        "end_s": 35,
+        "framing": "Static close crop on the Today list.",
+        "prompt": "Reveal the real Today view with the North Room card in its first visible row. Keep the tag and task title in frame.",
+        "avoid": "Unreadable labels, speed ramps on the proof shot and invented metrics."
+      },
+      {
+        "id": 5,
+        "start_s": 35,
+        "end_s": 45,
+        "framing": "Wide vertical screen crop with a centered text area.",
+        "prompt": "Keep the North Room card visible above a plain amber call-to-action line. Let the screen settle before the cut.",
+        "avoid": "Unverified offers, pop-ups and competing calls to action."
+      }
+    ]
+  },
+  "qa_audit": {
+    "overall_score": 92,
+    "scores": {
+      "hook": 94,
+      "pacing": 90,
+      "consistency": 95,
+      "visual_clarity": 89
+    },
+    "findings": [
+      {
+        "severity": "minor",
+        "location": "storyboard.shots[2]",
+        "fix": "Check the form labels on a phone and tighten the crop if the tag or due date is hard to read."
+      }
+    ]
+  }
+}

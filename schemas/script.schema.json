@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Script",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Working title."
+    },
+    "duration_s": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 180,
+      "description": "Target running time in seconds."
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Sequential segment number starting at 1."
+          },
+          "start_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 179,
+            "description": "Inclusive start in seconds."
+          },
+          "end_s": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 180,
+            "description": "Exclusive end in seconds."
+          },
+          "narration": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Speakable voiceover or [no voiceover]."
+          },
+          "on_screen": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Exact overlay copy or [no overlay]."
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Filmable or producible action."
+          }
+        },
+        "required": [
+          "id",
+          "start_s",
+          "end_s",
+          "narration",
+          "on_screen",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    }
+  },
+  "required": [
+    "title",
+    "duration_s",
+    "scenes"
+  ],
+  "additionalProperties": false
+}

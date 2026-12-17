@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan vertical shorts with timed scripts, matching storyboards and editorial QA. Explore three sample cuts and download the free offline demo.">
+  <title>ShortForm Studio Kit</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f5f3ff;
+      --ink: #211535;
+      --muted: #594d6b;
+      --line: #d9d0eb;
+      --panel: #fff;
+      --accent: #d6fa80;
+      --display: Georgia, 'Times New Roman', serif;
+      --mono: 'Courier New', monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #7c42ca; outline-offset: 4px; }
+    .wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap, nav { display: flex; align-items: center; gap: 1.5rem; }
+    header .wrap { justify-content: space-between; min-height: 4.25rem; }
+    .wordmark { font-weight: 750; text-decoration: none; letter-spacing: -.025em; }
+    nav a { color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+    .lead { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3rem, 7vw, 7rem); align-items: start; }
+    h1, h2 { font-family: var(--display); font-weight: 500; line-height: .99; letter-spacing: -.055em; margin: 0; }
+    h1 { font-size: clamp(3.1rem, 6vw, 6.1rem); }
+    h2 { font-size: clamp(2.5rem, 4.5vw, 4rem); }
+    .intro p { max-width: 34ch; color: var(--muted); font-size: clamp(1.06rem, 1.55vw, 1.25rem); margin-block: 1.5rem; }
+    .primary { display: inline-block; background: var(--accent); border: 1px solid var(--ink); border-radius: .35rem; padding: .75rem 1rem; text-decoration: none; font-weight: 700; }
+    .primary:hover { background: white; }
+    .viewer { border: 1px solid var(--ink); border-radius: .65rem; background: var(--panel); overflow: hidden; }
+    .viewer-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 1.25rem; background: var(--ink); color: white; }
+    .viewer-head h2 { font: 700 1.05rem/1.2 system-ui, sans-serif; letter-spacing: 0; }
+    select { background: white; color: var(--ink); font: inherit; border: 1px solid var(--line); border-radius: .3rem; padding: .35rem; max-width: 100%; }
+    .switch { display: flex; gap: .35rem; padding: .85rem 1.25rem; border-bottom: 1px solid var(--line); }
+    .switch button { background: white; color: var(--muted); border: 1px solid transparent; border-radius: .3rem; cursor: pointer; font: inherit; padding: .42rem .68rem; }
+    .switch button:hover { border-color: var(--line); }
+    .switch [aria-pressed="true"] { background: var(--canvas); border-color: var(--line); color: var(--ink); font-weight: 700; }
+    .cut { padding: 1.25rem; }
+    .cut h3 { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+    .cut p { margin: .55rem 0 0; }
+    .cut dl { margin: .85rem 0 0; }
+    .cut dt { font-size: .8rem; font-weight: 700; color: var(--muted); margin-top: .55rem; }
+    .cut dd { margin: 0; }
+    .timeline { display: flex; gap: 4px; margin-block: 1.2rem .45rem; }
+    .timeline button { flex: 1; min-height: 1.5rem; padding: .45rem 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; }
+    .timeline button::before { content: ''; width: 100%; height: .6rem; border-radius: 3px; background: #bcb0d6; transition: background .15s ease; }
+    .timeline button:hover::before { background: #8c66c2; }
+    .timeline button[aria-pressed="true"]::before { background: #613797; }
+    .cards a { display: inline-block; margin-top: .85rem; padding: .55rem .85rem; border: 1px solid var(--ink); border-radius: .35rem; background: var(--canvas); font-weight: 700; text-decoration: none; }
+    .cards article.featured a { background: var(--accent); }
+    .cards a:hover { background: white; }
+    .timecode { font: 700 .84rem/1.4 var(--mono); color: #613797; display: flex; justify-content: space-between; gap: 1rem; }
+    .audit { border-top: 1px solid var(--line); padding-top: .75rem; color: var(--muted); font-size: .9rem; }
+    .audit strong { color: var(--ink); }
+    .plans { padding-block: 3rem 4.75rem; border-top: 1px solid var(--line); }
+    .plans > p { color: var(--muted); margin: .85rem 0 1.5rem; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+    .cards article { border: 1px solid var(--line); padding: 1.15rem; border-radius: .5rem; background: var(--panel); }
+    .cards article.featured { border-color: var(--ink); box-shadow: inset 0 .28rem var(--accent); }
+    .cards h3 { min-height: 2.7em; line-height: 1.3; margin: 0; }
+    .cards .price { margin: .6rem 0; color: var(--ink); font: 2.5rem/1 var(--display); letter-spacing: -.04em; }
+    .price span { font: .78rem/1 var(--mono); letter-spacing: 0; }
+    .cards p { color: var(--muted); }
+    .cards a { font-weight: 700; text-underline-offset: .2em; }
+    footer { border-top: 1px solid var(--line); padding-block: 1.25rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 850px) {
+      .lead { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards h3 { min-height: auto; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: calc(100% - 1.6rem); }
+      header .wrap, nav { gap: .7rem; }
+      header .wrap { font-size: .88rem; }
+      .viewer-head, .switch, .cut { padding-inline: .8rem; }
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="wordmark" href="#">ShortForm Studio Kit</a>
+      <nav aria-label="Main"><a href="#sample">Sample cut</a><a href="#pricing">Pricing</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="lead" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">Turn a brief into a cut you can shoot.</h1>
+        <p>Plan the opening, time the script, match each scene to a shot and review it before you start editing.</p>
+        <a class="primary" href="#pricing">Compare editions</a>
+      </div>
+      <section class="viewer" id="sample" aria-labelledby="sample-title">
+        <div class="viewer-head">
+          <h2 id="sample-title">Inside a sample cut</h2>
+          <select id="sample-select" aria-label="Sample brief" hidden></select>
+        </div>
+        <div class="switch" role="group" aria-label="View" hidden>
+          <button type="button" aria-pressed="true" data-view="after">After: Shot plan</button>
+          <button type="button" aria-pressed="false" data-view="before">Before: Brief</button>
+        </div>
+        <div class="cut" id="sample-content" aria-live="polite">
+          <h3>The approval you can find tomorrow</h3>
+          <p>See how a 45-second product brief becomes timed narration, a vertical shot plan and a QA audit in the Free Starter.</p>
+        </div>
+      </section>
+    </section>
+    <section class="plans" id="pricing" aria-labelledby="plans-title">
+      <h2 id="plans-title">Choose an edition</h2>
+      <p>Start with an offline sample. Add live Codex runs and n8n with Pro or Studio.</p>
+      <div class="cards">
+        <article><h3>Free Starter</h3><p class="price">$0 <span>USD</span></p><p>Two writing skills and one complete offline sample.</p><a href="./downloads/shorts-studio-kit-free-starter.zip">Download Free Starter</a></article>
+<article><h3>Standard Skill Pack</h3><p class="price">$29 <span>USD</span></p><p>Browser Studio App (no install), 5 AI skills, and 3 worked examples.</p><a href="https://relaycraftstudio.gumroad.com/l/shorts-studio-kit?option=XeoqEG9e5zpExMw1v5NQ4Q%3D%3D">Get Standard Skill Pack</a></article>
+<article class="featured"><h3>Pro Automation Kit</h3><p class="price">$79 <span>USD</span></p><p>Six skills, live Codex runs, a brand bible and a local n8n workflow.</p><a href="https://relaycraftstudio.gumroad.com/l/shorts-studio-kit?option=YcXgRej1n6hkGYKjP8x9jw%3D%3D">Get Pro Automation Kit</a></article>
+<article><h3>Commercial Studio License</h3><p class="price">$299 <span>USD</span></p><p>Multi-client use, client workspace templates and a team QA checklist.</p><a href="https://relaycraftstudio.gumroad.com/l/shorts-studio-kit?option=DV1ZHUEcGkcY6XN_t5joQQ%3D%3D">Get Commercial Studio License</a></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">ShortForm Studio Kit</div></footer>
+  <script id="samples" type="application/json">[{"label": "Product ad", "brief": "Make a 45-second vertical product ad for Loopline, a fictional task inbox for solo designers. The viewer has approval notes in Slack and email and loses time finding the next action. Open on that mess, then film a real demo of these actions: paste an approval note, tag it to a project, choose a due date, and see it under Today. Use a dummy client called North Room. Avoid claims about integrations, time saved, pricing or testimonials. End with \"Try the sample workspace.\"", "breakdown": {"audience": "Solo designers who collect client approvals across Slack and email.", "promise": "Show how one approval note becomes a dated task in the Today view.", "source_basis": "brief", "opening": "Two inboxes. Where's that approval?", "retention_risk": "A logo or account setup screen delays the proof. Open on competing approval messages and cut straight to the paste.", "duration_s": 45, "beats": [{"id": 1, "start_s": 0, "end_s": 3, "purpose": "Name the problem", "evidence": "The brief places approval notes in Slack and email."}, {"id": 2, "start_s": 3, "end_s": 11, "purpose": "Show the source note", "evidence": "The running example uses the fictional client North Room."}, {"id": 3, "start_s": 11, "end_s": 22, "purpose": "Demonstrate manual capture", "evidence": "The brief calls for paste, project tagging and a due date."}, {"id": 4, "start_s": 22, "end_s": 35, "purpose": "Prove where the task lands", "evidence": "The brief requires seeing the task under Today."}, {"id": 5, "start_s": 35, "end_s": 45, "purpose": "Invite a next action", "evidence": "The provided call to action is Try the sample workspace."}]}, "script": {"title": "The approval you can find tomorrow", "duration_s": 45, "scenes": [{"id": 1, "start_s": 0, "end_s": 3, "narration": "Two inboxes. Where's that approval?", "on_screen": "Which inbox?", "action": "Cut between two staged approval notifications."}, {"id": 2, "start_s": 3, "end_s": 11, "narration": "Here it is. North Room approved the homepage. I need that note where I can act on it.", "on_screen": "Homepage approved", "action": "Highlight the same staged message and copy its text."}, {"id": 3, "start_s": 11, "end_s": 22, "narration": "I paste the note into Loopline, tag it North Room, and set the due date to today.", "on_screen": "Paste / tag / date", "action": "Paste the note, select North Room and set the due date in the demo workspace."}, {"id": 4, "start_s": 22, "end_s": 35, "narration": "Now it's in Today. I can see what got approved and what I need to do next.", "on_screen": "Today | North Room", "action": "Open Today and hold on the homepage approval card long enough to read it."}, {"id": 5, "start_s": 35, "end_s": 45, "narration": "Want to see where your next approval would land? Try the sample workspace.", "on_screen": "Try the sample workspace", "action": "Hold the Today view behind the closing line."}]}, "storyboard": {"aspect_ratio": "9:16", "continuity": "Use the North Room dummy project and the same homepage approval note throughout. Match Maya's rust knit cuffs and slate-and-amber UI.", "shots": [{"id": 1, "start_s": 0, "end_s": 3, "framing": "Overhead insert with a hard cut.", "prompt": "Two fictional notification cards sit side by side on a slate desk. A hand with a rust cuff reaches for one, then hesitates.", "avoid": "Real account names, visible email addresses and an opening logo card."}, {"id": 2, "start_s": 3, "end_s": 11, "framing": "Tight screen capture on the message body.", "prompt": "Crop to a single staged message reading Homepage approved. Hold the selection before the copy gesture.", "avoid": "Other clients' messages and a cursor that covers the approval line."}, {"id": 3, "start_s": 11, "end_s": 22, "framing": "Locked screen crop with three deliberate cursor moves.", "prompt": "Record the demo task form. Show the note already selected for paste, the North Room tag and the Today date choice in sequence.", "avoid": "Fabricated UI, automated sync animations and text beneath platform controls."}, {"id": 4, "start_s": 22, "end_s": 35, "framing": "Static close crop on the Today list.", "prompt": "Reveal the real Today view with the North Room card in its first visible row. Keep the tag and task title in frame.", "avoid": "Unreadable labels, speed ramps on the proof shot and invented metrics."}, {"id": 5, "start_s": 35, "end_s": 45, "framing": "Wide vertical screen crop with a centered text area.", "prompt": "Keep the North Room card visible above a plain amber call-to-action line. Let the screen settle before the cut.", "avoid": "Unverified offers, pop-ups and competing calls to action."}]}, "qa_audit": {"overall_score": 92, "scores": {"hook": 94, "pacing": 90, "consistency": 95, "visual_clarity": 89}, "findings": [{"severity": "minor", "location": "storyboard.shots[2]", "fix": "Check the form labels on a phone and tighten the crop if the tag or due date is hard to read."}]}}, {"label": "Tech explainer", "brief": "Make a 60-second faceless YouTube Short for freelancers who reuse client briefs with AI. Explain how to make a tiny acceptance checklist before asking for a draft. Use a fictional launch email. The three rules are: include the date, offer one action, and make no unverified claims. Show a first draft saying \"this Friday,\" then use the brief to correct it to \"May 16.\" Use local example files and a screen recording. End by asking viewers to add three rules to their next brief.", "breakdown": {"audience": "Freelancers who ask AI to draft from client briefs.", "promise": "Show a three-line checklist that catches an ambiguous launch date.", "source_basis": "brief", "opening": "Your launch email says 'this Friday.'", "retention_risk": "An abstract explanation loses viewers before they see the problem. Start on the offending date.", "duration_s": 60, "beats": [{"id": 1, "start_s": 0, "end_s": 3, "purpose": "Show the defect", "evidence": "The draft says this Friday."}, {"id": 2, "start_s": 3, "end_s": 12, "purpose": "Explain what the checklist catches", "evidence": "The audience reuses briefs with AI."}, {"id": 3, "start_s": 12, "end_s": 29, "purpose": "State the testable rules", "evidence": "The brief gives a date, one action and no unverified claims."}, {"id": 4, "start_s": 29, "end_s": 45, "purpose": "Verify and repair the date", "evidence": "The brief confirms May 16."}, {"id": 5, "start_s": 45, "end_s": 60, "purpose": "Give viewers a repeatable action", "evidence": "The requested ending is to add three rules to the next brief."}]}, "script": {"title": "Three rules before you prompt", "duration_s": 60, "scenes": [{"id": 1, "start_s": 0, "end_s": 3, "narration": "Your launch email says 'this Friday.'", "on_screen": "This Friday?", "action": "Box the words this Friday in a staged draft."}, {"id": 2, "start_s": 3, "end_s": 12, "narration": "That makes sense today. It won't make sense to someone opening the email next week. Let's give the draft three rules.", "on_screen": "Three rules", "action": "Slide over to a short acceptance checklist in a second local file."}, {"id": 3, "start_s": 12, "end_s": 29, "narration": "Name the exact date. Ask readers to do one thing. And make only claims the brief can back up. Each rule should be easy to check.", "on_screen": "Date / one action / check claims", "action": "Reveal each rule as the narration reaches it."}, {"id": 4, "start_s": 29, "end_s": 45, "narration": "Here's the test. Compare the draft with the brief. Change 'this Friday' to 'May 16.' Now a reader can tell when the launch is, whenever they open it.", "on_screen": "This Friday -> May 16", "action": "Read May 16 in the source, then update the same line in the draft."}, {"id": 5, "start_s": 45, "end_s": 60, "narration": "Before you ask for your next draft, add three rules to the brief. When the draft comes back, read it once with that checklist beside it.", "on_screen": "Add three rules to your next brief", "action": "Hold a clean version of the checklist with the date rule checked."}]}, "storyboard": {"aspect_ratio": "9:16", "continuity": "Use one fictional launch email and May 16 throughout. Keep the same dark editor and pale yellow highlights.", "shots": [{"id": 1, "start_s": 0, "end_s": 3, "framing": "Static macro crop.", "prompt": "A pale yellow rectangle highlights the words this Friday on a dark editor background.", "avoid": "Full desktop, personal file tabs and unreadable text."}, {"id": 2, "start_s": 3, "end_s": 12, "framing": "Screen insert with a side-by-side reveal.", "prompt": "Show the draft on the left and a three-line checklist on the right. Crop the two panels tightly so the first line stays readable.", "avoid": "External tool branding and tiny body text."}, {"id": 3, "start_s": 12, "end_s": 29, "framing": "Locked crop on checklist.", "prompt": "Hold on a dark editor with three short checkboxes. Light each row in pale yellow as it is read.", "avoid": "Rapid typewriter motion and icons with no associated text."}, {"id": 4, "start_s": 29, "end_s": 45, "framing": "Two matching screen inserts.", "prompt": "Highlight May 16 in the source file, then replace this Friday in the draft without moving the line in frame.", "avoid": "Year or weekday added to the date and other changes hidden in the edit."}, {"id": 5, "start_s": 45, "end_s": 60, "framing": "Wide crop, centered checklist.", "prompt": "Place the checklist in the middle of a vertical screen with breathing room beneath it and a steady cursor.", "avoid": "A sales pitch, a second call to action and distracting cursor trails."}]}, "qa_audit": {"overall_score": 91, "scores": {"hook": 90, "pacing": 89, "consistency": 94, "visual_clarity": 91}, "findings": [{"severity": "minor", "location": "storyboard.shots[1]", "fix": "Preview the two-panel crop on a phone. Cut between full-width panels if the first line is hard to read."}]}}, {"label": "Storytelling", "brief": "Write a 35-second storytelling short set in a neighborhood bakery after closing. A baker named Nia finds an order for one plain roll clipped to the till every night. On the third night, she waits and discovers the order is for the delivery rider who helps close the neighboring flower shop. The owner has been paying in advance. Keep the story warm and understated. Shoot it mostly with hands, the till clip, one roll and the shop's rear door. End on Nia clipping up tomorrow's order herself.", "breakdown": {"audience": "Viewers who enjoy short, character-driven stories about ordinary kindness.", "promise": "Reveal who the recurring bakery order is for and why Nia keeps it going.", "source_basis": "brief", "opening": "One plain roll. Every night.", "retention_risk": "Withholding the recurring object makes the ending feel arbitrary. Show the ticket and the plain roll up front.", "duration_s": 35, "beats": [{"id": 1, "start_s": 0, "end_s": 3, "purpose": "Introduce the recurring object", "evidence": "The ticket requests one plain roll."}, {"id": 2, "start_s": 3, "end_s": 10, "purpose": "Build a pattern", "evidence": "Nia sees the order each night after closing."}, {"id": 3, "start_s": 10, "end_s": 20, "purpose": "Wait for the answer", "evidence": "On the third night Nia waits by the rear door."}, {"id": 4, "start_s": 20, "end_s": 29, "purpose": "Reveal the act of care", "evidence": "The rider helps close the flower shop. The bakery owner prepays."}, {"id": 5, "start_s": 29, "end_s": 35, "purpose": "Complete the repetition", "evidence": "Nia clips tomorrow's order herself."}]}, "script": {"title": "One plain roll", "duration_s": 35, "scenes": [{"id": 1, "start_s": 0, "end_s": 3, "narration": "One plain roll. Every night.", "on_screen": "[no overlay]", "action": "Nia unclips a ticket from the till."}, {"id": 2, "start_s": 3, "end_s": 10, "narration": "Night one, she set it aside. Night two, the same order was waiting.", "on_screen": "[no overlay]", "action": "Match-cut two tickets being clipped beside the same loaf basket."}, {"id": 3, "start_s": 10, "end_s": 20, "narration": "On the third night, she left the light on and waited. A bike stopped at the back door.", "on_screen": "[no overlay]", "action": "Nia sets down the bag, then a bike light sweeps across the door glass."}, {"id": 4, "start_s": 20, "end_s": 29, "narration": "The rider had just helped close the flower shop. The owner had already paid for the roll.", "on_screen": "[no overlay]", "action": "A helmeted rider takes the paper bag. The owner crosses off the order."}, {"id": 5, "start_s": 29, "end_s": 35, "narration": "Before she left, Nia clipped up tomorrow's order.", "on_screen": "[no overlay]", "action": "Nia clips a fresh ticket to the till and smooths its corner."}]}, "storyboard": {"aspect_ratio": "9:16", "continuity": "Keep Nia's navy apron and the same brass till clip. Light the counter warmly and use cool spill from the rear door.", "shots": [{"id": 1, "start_s": 0, "end_s": 3, "framing": "Macro insert with a small tilt.", "prompt": "A flour-dusted hand and navy apron enter a warm frame. A brass clip holds a ticket reading One plain roll.", "avoid": "Legible addresses, extra pastries and a visible face."}, {"id": 2, "start_s": 3, "end_s": 10, "framing": "Locked close shot on the till clip.", "prompt": "Match the angle and lighting across two deliveries of the ticket. Shift the closing cloth slightly between the cuts.", "avoid": "A new prop to explain the order and jumpy camera movement."}, {"id": 3, "start_s": 10, "end_s": 20, "framing": "Medium insert toward the rear door.", "prompt": "Show the bag on a warm counter in the foreground and a bike light crossing the cool rear door window beyond it.", "avoid": "The rider's face and early views of the handoff."}, {"id": 4, "start_s": 20, "end_s": 29, "framing": "Counter-height close shot with the door out of focus.", "prompt": "A gloved hand takes one bag, then a pencil crosses off the order on a prepaid list. Keep only hands in frame.", "avoid": "A cash exchange, multiple riders and sentimental text."}, {"id": 5, "start_s": 29, "end_s": 35, "framing": "Repeat the opening macro angle.", "prompt": "Return to the brass clip and navy apron. End on the handwritten words One plain roll.", "avoid": "A closing moral or another explanatory overlay."}]}, "qa_audit": {"overall_score": 92, "scores": {"hook": 93, "pacing": 91, "consistency": 94, "visual_clarity": 90}, "findings": [{"severity": "minor", "location": "script.scenes[3]", "fix": "Give the owner crossing off the ticket a full beat before cutting back to Nia."}]}}]</script>
+  <script>
+    const samples = JSON.parse(document.querySelector('#samples').textContent);
+    const selector = document.querySelector('#sample-select');
+    const switches = document.querySelector('.switch');
+    const content = document.querySelector('#sample-content');
+    let view = 'after';
+    let sceneIndex = 0;
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function renderCut(focusSceneIndex = null) {
+      const { brief, breakdown, script, storyboard, qa_audit: audit } = samples[selector.value];
+      if (sceneIndex >= script.scenes.length) sceneIndex = 0;
+      const heading = element('h3', view === 'before' ? 'Original brief' : script.title);
+      content.replaceChildren(heading);
+      if (view === 'before') {
+        content.append(element('p', brief));
+        return;
+      }
+      const timeline = element('div', '', 'timeline');
+      timeline.setAttribute('role', 'group');
+      timeline.setAttribute('aria-label', 'Select scene');
+      const buttons = [];
+      script.scenes.forEach((item, idx) => {
+        const marker = element('button');
+        marker.type = 'button';
+        marker.style.flex = String(item.end_s - item.start_s);
+        marker.setAttribute('aria-pressed', String(idx === sceneIndex));
+        marker.setAttribute('aria-label', 'Scene ' + item.id + ': ' + item.start_s + '-' + item.end_s + 's');
+        marker.title = 'Scene ' + item.id + ' (' + item.start_s + '-' + item.end_s + 's)';
+        marker.addEventListener('click', () => {
+          sceneIndex = idx;
+          renderCut(idx);
+        });
+        buttons.push(marker);
+        timeline.append(marker);
+      });
+      const scene = script.scenes[sceneIndex];
+      const shot = storyboard.shots[sceneIndex] || storyboard.shots[0];
+      const timecode = element('div', '', 'timecode');
+      timecode.append(
+        element('span', 'Scene ' + scene.id + ' of ' + script.scenes.length + ' (' + scene.start_s + '-' + scene.end_s + 's) - click segments to inspect'),
+        element('span', script.duration_s + 's total')
+      );
+      const details = element('dl');
+      for (const [label, value] of [
+        ['Voiceover', scene.narration],
+        ['On screen', scene.on_screen === '[no overlay]' ? 'No overlay' : scene.on_screen],
+        ['Shot prompt', shot.prompt],
+      ]) {
+        details.append(element('dt', label), element('dd', value));
+      }
+      const note = element('p', '', 'audit');
+      note.append(element('strong', 'Sample QA ' + audit.overall_score + '/100'), ' | ' + audit.findings[0].fix);
+      content.append(element('p', breakdown.promise), timeline, timecode, details, note);
+      if (focusSceneIndex !== null && buttons[focusSceneIndex]) {
+        buttons[focusSceneIndex].focus();
+      }
+    }
+
+    samples.forEach((sample, index) => selector.add(new Option(sample.label, String(index))));
+    selector.addEventListener('change', () => { sceneIndex = 0; renderCut(); });
+    switches.addEventListener('click', (event) => {
+      const selected = event.target.closest('button');
+      if (!selected) return;
+      view = selected.dataset.view;
+      for (const button of switches.querySelectorAll('button')) {
+        button.setAttribute('aria-pressed', String(button === selected));
+      }
+      renderCut();
+    });
+    selector.hidden = false;
+    switches.hidden = false;
+    renderCut();
+  </script>
+</body>
+</html>

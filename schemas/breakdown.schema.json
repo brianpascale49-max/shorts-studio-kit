@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Breakdown",
+  "type": "object",
+  "properties": {
+    "audience": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Specific viewer and the problem they recognize."
+    },
+    "promise": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concrete payoff the video can deliver."
+    },
+    "source_basis": {
+      "type": "string",
+      "enum": [
+        "brief",
+        "transcript",
+        "shot-notes"
+      ]
+    },
+    "opening": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Opening line or action in the first three seconds."
+    },
+    "retention_risk": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The first likely drop-off and a specific fix."
+    },
+    "duration_s": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 180,
+      "description": "Target running time in seconds."
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Sequential segment number starting at 1."
+          },
+          "start_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 179,
+            "description": "Inclusive start in seconds."
+          },
+          "end_s": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 180,
+            "description": "Exclusive end in seconds."
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Function of this beat in the arc."
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Source detail to preserve or clearly labeled production opportunity."
+          }
+        },
+        "required": [
+          "id",
+          "start_s",
+          "end_s",
+          "purpose",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2
+    }
+  },
+  "required": [
+    "audience",
+    "promise",
+    "source_basis",
+    "opening",
+    "retention_risk",
+    "duration_s",
+    "beats"
+  ],
+  "additionalProperties": false
+}

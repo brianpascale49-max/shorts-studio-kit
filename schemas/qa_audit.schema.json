@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Qa Audit",
+  "type": "object",
+  "properties": {
+    "overall_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Floor of the arithmetic mean of the four category scores."
+    },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "hook": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Viewer, stakes or question clear within three seconds."
+        },
+        "pacing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Timed beats fit the narration and sustain a clear progression."
+        },
+        "consistency": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Continuity and claims respect the brief and brand bible."
+        },
+        "visual_clarity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Shots are distinct, specific and producible."
+        }
+      },
+      "required": [
+        "hook",
+        "pacing",
+        "consistency",
+        "visual_clarity"
+      ],
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Artifact and segment or field needing attention."
+          },
+          "fix": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Specific change to make and why."
+          }
+        },
+        "required": [
+          "severity",
+          "location",
+          "fix"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "overall_score",
+    "scores",
+    "findings"
+  ],
+  "additionalProperties": false
+}
